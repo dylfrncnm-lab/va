@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine's Day 💌</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Georgia', serif;
+        color: #4b2e2e;
+        overflow-x: hidden;
+        scroll-behavior: smooth;
+
+        /* PDF BACKGROUND */
+        background: url("background.jpg") no-repeat center center fixed;
+        background-size: cover;
+    }
+
+    /* Soft overlay so text is readable */
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: rgba(245, 230, 211, 0.6);
+        z-index: -1;
+    }
+
+    .section {
+        min-height: 100vh;
+        padding: 60px 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    h1, h2 {
+        background: rgba(255, 250, 243, 0.85);
+        padding: 15px 25px;
+        border-radius: 20px;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 16px;
+        border: none;
+        border-radius: 25px;
+        background-color: #8b5e3c;
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+        margin-top: 20px;
+    }
+
+    button:hover {
+        background-color: #a47148;
+        transform: scale(1.05);
+    }
+
+    .hidden-message {
+        display: none;
+        margin-top: 20px;
+        background: #fffaf3;
+        padding: 20px;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        max-width: 500px;
+    }
+
+    /* Floating Hearts */
+    .heart {
+        position: fixed;
+        bottom: -20px;
+        font-size: 20px;
+        animation: floatUp 8s linear infinite;
+        opacity: 0.8;
+        z-index: 0;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0); opacity: 0.8; }
+        100% { transform: translateY(-110vh); opacity: 0; }
+    }
+
+    .music-btn {
+        position: fixed;
+        top: 15px;
+        right: 15px;
+        background: #8b5e3c;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 20px;
+        cursor: pointer;
+        z-index: 2;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+    <source src="your-music-file.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" onclick="toggleMusic()">🎵 Play Music</button>
+
+<!-- FLOATING HEARTS SCRIPT -->
+<script>
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 8000);
+}
+setInterval(createHeart, 400);
+</script>
+
+<div class="section">
+    <h1>Happy Valentine’s Day 💘</h1>
+</div>
+
+<div class="section">
+    <h2>Hi, yeye ko!! 💕</h2>
+    <button onclick="toggleMessage('msg1')">Open Message</button>
+    <div id="msg1" class="hidden-message">
+        I’m so grateful that I get to celebrate another Valentine’s Day with you.
+        The 14th being our monthsary made this day even more special.
+        I look forward to celebrating more Hearts Day with you!!
+        I love you!!
+        <br><br>
+        <strong>02-14-2026</strong>
+    </div>
+</div>
+
+<div class="section">
+    <h2>Our Little Familee 🥹</h2>
+    <button onclick="toggleMessage('msg2')">Open Surprise</button>
+    <div id="msg2" class="hidden-message">
+        I hope we’ll get to recreate this picture in person soon!
+        I’m so excited to finally be with youuu!
+        Love you two, palagi &lt;3
+    </div>
+</div>
+
+<div class="section">
+    <h2>One More Thing 💌</h2>
+    <button onclick="toggleMessage('msg3')">Click Me</button>
+    <div id="msg3" class="hidden-message">
+        You make me so kilig even up to this day,
+        kahit sinusungitan kita minsan hehe.
+        I love you so much 🤎
+    </div>
+</div>
+
+<script>
+function toggleMessage(id) {
+    var message = document.getElementById(id);
+    message.style.display = message.style.display === "block" ? "none" : "block";
+}
+
+function toggleMusic() {
+    var music = document.getElementById("bgMusic");
+    var button = document.querySelector(".music-btn");
+
+    if (music.paused) {
+        music.play();
+        button.innerHTML = "⏸ Pause Music";
+    } else {
+        music.pause();
+        button.innerHTML = "🎵 Play Music";
+    }
+}
+</script>
+
+</body>
+</html>
